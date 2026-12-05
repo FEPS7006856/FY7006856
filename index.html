@@ -71,7 +71,7 @@
    <hr> 
    <p class="ex2">
     <h3 id="introduction">Introduction</h3>
-    <pre id="Introduction_InText"></pre>
+    <pre></pre>
    <hr> 
    <p class="ex3">
     <h3 id="Analysis and discussion">Analysis and Discussion</h3>
@@ -92,7 +92,7 @@
         const username = 'FEPS7006856';
         const repo ='FY7006856';
        
-        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+        const url = `https://api.github.com/repos/${username}/${repo}/commits?per_page=1`;
         try {
             const response = await fetch(url, {
                 method: 'GET',
@@ -123,8 +123,8 @@
         await getLastUpdatedTime();
         alert("Last modified time has been successfully verified from GitHub API.");
     }
-    // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
+    // The target element exists above, so fetch immediately without waiting for window.onload.
+    getLastUpdatedTime();
 </script>
 
 
