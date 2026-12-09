@@ -161,8 +161,12 @@
   function displayWordCount(sectionId, outputId) {
     // Get the text content from the specified section
     const text = document.getElementById(sectionId).textContent;
-    // Split text into words based on spaces and filter out any empty strings
-    const wordArray = text.trim().split(/\s+/);
+    // Remove punctuation, then split the text into words
+    const wordArray = text
+      .replace(/[^\p{L}\p{N}\s]/gu, "")
+      .trim()
+      .split(/\s+/)
+      .filter(word => word.length > 0);
     // Count the words
     const wordCount = wordArray.length;
     // Return the word count for summing purposes
